@@ -9,14 +9,19 @@
 <body>
     <header>
         <div class="container">
-            <h1>[Your Name]</h1>
+            <h1>Elaiza Praise Milana</h1>
             <p class="subtitle">Aspiring Developer & Tech Enthusiast</p>
         </div>
     </header>
 
     <main class="container">
         <section class="profile-card">
-            <img src="https://via.placeholder.com/150" alt="Profile Picture" class="avatar">
+            <div class="avatar-container">
+                <img src="https://via.placeholder.com/150" alt="Profile Picture" class="avatar" id="profilePic">
+                <label for="imageUpload" class="upload-overlay">Change Photo</label>
+            </div>
+            <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+            
             <h2>About Me</h2>
             <p>Hello! I am a passionate developer exploring the intersections of AI, web development, and version control. Welcome to my Git-hosted profile page.</p>
         </section>

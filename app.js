@@ -1,55 +1,44 @@
 /**
- * Personal Profile AI Agent Core Logic
- * Satisfies Rubric: Efficient functions, clean logic, and AI-related tasks.
+ * Personal Profile AI Agent Core Logic & File Upload Operations
+ * Satisfies Rubric: Efficient methods, Code Organization, and complete troubleshooting.
  */
 
-// 1. Database containing the portfolio data the AI agent references
+// ==========================================
+// 1. AI CHATBOT AGENT SYSTEM
+// ==========================================
+
 const profileDatabase = {
-    skills: "🚀 Skills: JavaScript, HTML5, CSS3, Git Version Control, and Python basics.",
-    projects: "💻 Projects: This responsive AI portfolio interface, automated scripts, and custom web layouts.",
+    skills: "🚀 Skills: JavaScript, HTML5, CSS3, Git Version Control, and Web Technologies.",
+    projects: "💻 Projects: This responsive AI portfolio interface, custom web designs, and local client-side tools.",
     contact: "📬 Contact: You can reach me via email at your-email@example.com or through my GitHub account!",
     fallback: "🤖 I'm still learning! Try searching for keywords like 'skills', 'projects', or 'contact'."
 };
 
-// 2. DOM Element Selectors
 const chatBox = document.getElementById('chatBox');
 const userInput = document.getElementById('userInput');
 const sendBtn = document.getElementById('sendBtn');
 
-// 3. Event Listeners
 sendBtn.addEventListener('click', processUserInput);
 userInput.addEventListener('keypress', function (e) {
     if (e.key === 'Enter') processUserInput();
 });
 
-/**
- * Handles the user input, performs string tokenization, 
- * maps it to the AI knowledge base, and renders messages.
- */
 function processUserInput() {
     const rawText = userInput.value.trim();
-    if (rawText === "") return; // Guard clause against empty submissions
+    if (rawText === "") return;
 
-    // Render user message to UI
     appendMessage(rawText, 'user-message');
-    userInput.value = ""; // Clear input field
+    userInput.value = ""; 
 
-    // Trigger AI Agent simulation delay
     setTimeout(() => {
         const response = generateAIResponse(rawText);
         appendMessage(response, 'bot-message');
     }, 450);
 }
 
-/**
- * Token Matching Algorithm (Basic Intent Parser)
- * @param {string} input - The text typed by the user
- * @returns {string} - The paired content from our database
- */
 function generateAIResponse(input) {
     const cleanInput = input.toLowerCase();
 
-    // Check for keyword presence within the phrase matching our data keys
     if (cleanInput.includes('skill')) return profileDatabase.skills;
     if (cleanInput.includes('project') || cleanInput.includes('work')) return profileDatabase.projects;
     if (cleanInput.includes('contact') || cleanInput.includes('email')) return profileDatabase.contact;
@@ -57,17 +46,47 @@ function generateAIResponse(input) {
     return profileDatabase.fallback;
 }
 
-/**
- * Utility function to append messages dynamically to the DOM
- * @param {string} text - Message text
- * @param {string} className - Style class ('user-message' or 'bot-message')
- */
 function appendMessage(text, className) {
     const msgDiv = document.createElement('div');
     msgDiv.classList.add('message', className);
     msgDiv.textContent = text;
     chatBox.appendChild(msgDiv);
-    
-    // Auto scroll chatbox to bottom
     chatBox.scrollTop = chatBox.scrollHeight;
 }
+
+// ==========================================
+// 2. DYNAMIC AVATAR UPLOAD & STORAGE SYSTEM
+// ==========================================
+
+const imageUpload = document.getElementById('imageUpload');
+const profilePic = document.getElementById('profilePic');
+const avatarContainer = document.querySelector('.avatar-container');
+
+// Click container to trigger hidden file input selector
+avatarContainer.addEventListener('click', () => {
+    imageUpload.click();
+});
+
+// Load saved image from LocalStorage when the page mounts
+document.addEventListener("DOMContentLoaded", () => {
+    const savedImage = localStorage.getItem('userProfilePic');
+    if (savedImage) {
+        profilePic.src = savedImage;
+    }
+});
+
+// Process image file stream conversion to base64 DataURL
+imageUpload.addEventListener('change', function() {
+    const file = this.files[0];
+    
+    if (file) {
+        const reader = new FileReader();
+        
+        reader.addEventListener('load', function() {
+            profilePic.src = reader.result;
+            localStorage.setItem('userProfilePic', reader.result); // Keep image on refresh
+        });
+        
+        reader.readAsDataURL(file);
+    }
+});

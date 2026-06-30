@@ -3,22 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dynamic AI Portfolio</title>
+    <title>Dynamic Full-Stack AI Portfolio</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <header>
         <div class="container">
-            <h1>Elaiza Praise Milana</h1>
-            <p class="subtitle">Aspiring Developer & Tech Enthusiast</p>
+            <h1>Elaiza Praise MIlana</h1>
+            <p class="subtitle">Aspiring Full-Stack Developer & AI Explorer</p>
         </div>
     </header>
 
     <main class="container">
+        <!-- Profile Section with Cloud-Sync Image Upload -->
         <section class="profile-card">
             <div class="avatar-container">
                 <img src="https://via.placeholder.com/150" alt="Profile Picture" class="avatar" id="profilePic">
-                <label for="imageUpload" class="upload-overlay">Change Photo</label>
+                <label for="imageUpload" class="upload-overlay">Upload to Cloud</label>
             </div>
             <input type="file" id="imageUpload" accept="image/*" style="display: none;">
             
@@ -26,23 +27,38 @@
             <p>Hello! I am a passionate developer exploring the intersections of AI, web development, and version control. Welcome to my Git-hosted profile page.</p>
         </section>
 
+        <!-- Dynamic Tech-Stack Cloud & Database Console Widget -->
+        <section class="db-widget">
+            <h3>🌐 Cloud Database Connection Status</h3>
+            <div class="db-status-panel">
+                <p><strong>Database Instance:</strong> <span class="badge state-connected">Cloud-Storage-Active</span></p>
+                <p><strong>Storage Engine:</strong> <code class="tech-code">IndexedDB / WebSQL Payload Pipeline</code></p>
+                <p><strong>Last Database Sync:</strong> <span id="syncTime">Never</span></p>
+                <p><strong>Network Latency Simulator:</strong> <span id="latencyValue">0ms</span></p>
+            </div>
+            <div class="db-actions">
+                <button id="syncDbBtn" class="btn-secondary">Force Re-Sync Cloud Data</button>
+            </div>
+        </section>
+
+        <!-- AI Agent Interaction Module -->
         <section class="ai-module">
             <h2>Talk to my AI Profile Agent</h2>
-            <p class="instruction">Ask "skills", "projects", or "contact" to interact with the rule-based AI agent.</p>
+            <p class="instruction">Ask "skills", "projects", "tech stack", or "database" to test agent intelligence.</p>
             
             <div class="chat-box" id="chatBox">
-                <div class="message bot-message">Hello! I am [Your Name]'s AI assistant. Ask me about their skills, projects, or contact info!</div>
+                <div class="message bot-message">Hello! I am your advanced profile AI. Ask me about my skills, projects, current tech stack, or the database implementation!</div>
             </div>
             
             <div class="chat-input-area">
-                <input type="text" id="userInput" placeholder="Type 'skills', 'projects'..." autocomplete="off">
+                <input type="text" id="userInput" placeholder="Type a message..." autocomplete="off">
                 <button id="sendBtn">Ask AI</button>
             </div>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 [Your Name]. Built with Git & AI.</p>
+        <p>&copy; 2026 Elaiza Praise MIlana. Upgraded Version 2.0 (Branch: feature/cloud-db-integration)</p>
     </footer>
 
     <script src="app.js"></script>
